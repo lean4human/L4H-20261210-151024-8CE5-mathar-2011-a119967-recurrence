@@ -24,6 +24,30 @@
           "value": "若此递推从某个下标起恒成立，则可由前四项逐次确定其后的各项。早期某一项不满足等式时，等式仍可能从更晚的下标起恒成立，因此起始下标关系到猜想的范围。"
         }
       },
+      "review": {
+        "boundary_cases": "At n=0 the sum includes the single k=0 term. At n=4 the last recurrence lag reaches the sequence start without truncation.",
+        "correspondence": {
+          "conclusion": "The target asks whether the residual vanishes at all valid indices or on a full tail from some natural onset at least four.",
+          "correspondence": "The Lean definitions reproduce the sum, integer coefficients and all signed lags. The two nested quantifier patterns encode the two onset readings of the same line.",
+          "definitions": "The natural sequence uses the inclusive finite binomial sum. The integer residual is the left side of the five-term identity.",
+          "hypotheses": "The source leaves the onset unstated. The lag by four and the zero sequence offset require the identity to be evaluated at natural indices at least four.",
+          "reviewer": "site-review-ZwdGIC5y50eeIw37SgEpj_laj5bntGSy5BPMbAwyw04",
+          "scope": "This audit covers the literal conjecture dated November 14, 2011. The other formulas in the entry are printed as assertions. The archive records no specific repaired recurrence.",
+          "source_statement": "OEIS A119967 revision 16, FORMULA items 2 and 4, gives the finite sum and the literal signed recurrence. OFFSET provides the sequence start."
+        },
+        "dependencies": "The target uses the finite sum and signed residual defined in the same file, with Mathlib supplying the binomial and finite sum operations.",
+        "domains": "Natural indices and binomial values agree with the source sequence. The integer residual retains subtraction and signed coefficients.",
+        "evidence": {
+          "audit_sha256": "0298b569dfafc9e9eeaa31b079935bb916c923b3274d11c931f9344d6654608f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d0e10f14a0cd7e9f779c5dd83519740a22e0a659dc44f85619f2456928819a65"
+        },
+        "nonvacuity": "The sum always contains k=0. The first recurrence domain contains n=4, and every candidate tail contains its own start n=N.",
+        "preparer": "site-publication-32448b20155051f27d936349938820a261ee55f5",
+        "reviewer": "site-review-ZwdGIC5y50eeIw37SgEpj_laj5bntGSy5BPMbAwyw04",
+        "source_sha256": "951db112d8a157b5e8f55dca25334f7e2068c5b560a7cdbf17031f54acb885af",
+        "target_digest": "4ecda03a1ca04866b527674c1994b4d273f297d293a8a849af445b3445852df5"
+      },
       "source": {
         "authors": [
           "R. J. Mathar"
@@ -34,7 +58,7 @@
         "revision": "32448b20155051f27d936349938820a261ee55f5",
         "sha256": "951db112d8a157b5e8f55dca25334f7e2068c5b560a7cdbf17031f54acb885af"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4ecda03a1ca04866b527674c1994b4d273f297d293a8a849af445b3445852df5"
     }
   }
