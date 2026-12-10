@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each natural number $n$, define the OEIS sequence A119967 by\n\n$$a(n)=\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\binom{n}{2k}\\binom{k}{\\lfloor k/2\\rfloor}.$$",
+      "id": "binomial-sum",
+      "lean_fragment": "def matharA119967Sequence (n : ℕ) : ℕ :=\n  ∑ k ∈ Finset.range (n / 2 + 1), n.choose (2 * k) * k.choose (k / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\ge 4$, let $R(n)$ be the left-hand side of the recurrence conjectured by R. J. Mathar.\n\n$$\n\\begin{aligned}\nR(n)={}&(n+2)(n-3)a(n)+(2+2n-n^2)a(n-1)\\\\\n       &+(3n-5)(n-2)a(n-2)-(n-2)(n-3)a(n-3)\\\\\n       &-(n-2)(n-3)a(n-4).\n\\end{aligned}\n$$",
+      "id": "signed-residual",
+      "lean_fragment": "def matharA119967Residual (n : ℕ) : ℤ :=\n  ((n : ℤ) + 2) * ((n : ℤ) - 3) * matharA119967Sequence n +\n    (2 + 2 * (n : ℤ) - (n : ℤ) ^ 2) * matharA119967Sequence (n - 1) +\n    (3 * (n : ℤ) - 5) * ((n : ℤ) - 2) * matharA119967Sequence (n - 2) -\n    ((n : ℤ) - 2) * ((n : ℤ) - 3) * matharA119967Sequence (n - 3) -\n    ((n : ℤ) - 2) * ((n : ℤ) - 3) * matharA119967Sequence (n - 4)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine whether $R(n)=0$ for every natural number $n\\ge 4$",
+      "id": "all-valid-indices",
+      "lean_fragment": "  (∀ n : ℕ, 4 ≤ n → matharA119967Residual n = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whether there is at least some natural number $N\\ge 4$ with $R(n)=0$ for every $n\\ge N$.",
+      "id": "eventual-onset",
+      "lean_fragment": "    (∃ N : ℕ, 4 ≤ N ∧ ∀ n : ℕ, N ≤ n → matharA119967Residual n = 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-32448b20155051f27d936349938820a261ee55f5",
+  "reading": {
+    "en": {
+      "contribution": "The target encodes the original finite sum and all five signed recurrence terms. It records both readings of the unstated onset using the exact sequence of the entry.",
+      "credit": "R. J. Mathar supplied the conjecture in OEIS A119967 on November 14, 2011. Paul Barry entered the sequence. Trureturing supplies the later formal refutation at the pinned declaration.",
+      "motivation": "The recurrence would determine subsequent terms from four preceding values. Because the source leaves the lower index implicit, both the first valid index and arbitrary later onsets matter.",
+      "statement": "For each natural number $n$, define the OEIS sequence A119967 by\n\n$$a(n)=\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\binom{n}{2k}\\binom{k}{\\lfloor k/2\\rfloor}.$$\n\nFor $n\\ge 4$, let $R(n)$ be the left-hand side of the recurrence conjectured by R. J. Mathar.\n\n$$\n\\begin{aligned}\nR(n)={}&(n+2)(n-3)a(n)+(2+2n-n^2)a(n-1)\\\\\n       &+(3n-5)(n-2)a(n-2)-(n-2)(n-3)a(n-3)\\\\\n       &-(n-2)(n-3)a(n-4).\n\\end{aligned}\n$$\n\nDetermine whether $R(n)=0$ for every natural number $n\\ge 4$, or whether there is at least some natural number $N\\ge 4$ with $R(n)=0$ for every $n\\ge N$.",
+      "title": "Mathar’s recurrence conjecture for OEIS A119967"
+    },
+    "zh": {
+      "contribution": "Lean 保留原条目的有限二项式系数和、五个带符号的递推项以及两种起点读法，数列下标从零开始，递推式在整数中计算。",
+      "credit": "保罗·巴里登记了该 OEIS 数列。R. J. Mathar 于 2011 年 11 月 14 日在条目中提出递推猜想。其后 Trureturing 在固定提交中给出完整形式化否证。",
+      "motivation": "若原递推从某个下标起成立，就能由此前四项逐次确定后续数列项。原式未写明起点，因此需要核对从最早有效下标起与从任一更晚起点起的两种读法。",
+      "statement": "对每个自然数 $n$，按下式定义 OEIS 数列 A119967。\n\n$$a(n)=\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\binom{n}{2k}\\binom{k}{\\lfloor k/2\\rfloor}.$$\n\n当 $n\\ge 4$ 时，记 R. J. Mathar 所猜想的递推式的左端为 $R(n)$。\n\n$$\n\\begin{aligned}\nR(n)={}&(n+2)(n-3)a(n)+(2+2n-n^2)a(n-1)\\\\\n       &+(3n-5)(n-2)a(n-2)-(n-2)(n-3)a(n-3)\\\\\n       &-(n-2)(n-3)a(n-4).\n\\end{aligned}\n$$\n\n判断是否对所有自然数 $n\\ge 4$ 都有 $R(n)=0$，或是否至少存在某个自然数 $N\\ge 4$，使得对所有 $n\\ge N$ 都有 $R(n)=0$。",
+      "title": "Mathar 关于 OEIS A119967 的递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-151024-8CE5-mathar-2011-a119967-recurrence",
+  "review_scope": {
+    "boundary_cases": "At n=0 the sum includes the single k=0 term. At n=4 the last recurrence lag reaches the sequence start without truncation.",
+    "correspondence": {
+      "conclusion": "The target asks whether the residual vanishes at all valid indices or on a full tail from some natural onset at least four.",
+      "correspondence": "The Lean definitions reproduce the sum, integer coefficients and all signed lags. The two nested quantifier patterns encode the two onset readings of the same line.",
+      "definitions": "The natural sequence uses the inclusive finite binomial sum. The integer residual is the left side of the five-term identity.",
+      "hypotheses": "The source leaves the onset unstated. The lag by four and the zero sequence offset require the identity to be evaluated at natural indices at least four.",
+      "reviewer": "site-review-ZwdGIC5y50eeIw37SgEpj_laj5bntGSy5BPMbAwyw04",
+      "scope": "This audit covers the literal conjecture dated November 14, 2011. The other formulas in the entry are printed as assertions. The archive records no specific repaired recurrence.",
+      "source_statement": "OEIS A119967 revision 16, FORMULA items 2 and 4, gives the finite sum and the literal signed recurrence. OFFSET provides the sequence start."
+    },
+    "dependencies": "The target uses the finite sum and signed residual defined in the same file, with Mathlib supplying the binomial and finite sum operations.",
+    "domains": "Natural indices and binomial values agree with the source sequence. The integer residual retains subtraction and signed coefficients.",
+    "nonvacuity": "The sum always contains k=0. The first recurrence domain contains n=4, and every candidate tail contains its own start n=N.",
+    "preparer": "site-publication-32448b20155051f27d936349938820a261ee55f5",
+    "reviewer": "site-review-ZwdGIC5y50eeIw37SgEpj_laj5bntGSy5BPMbAwyw04",
+    "source_sha256": "951db112d8a157b5e8f55dca25334f7e2068c5b560a7cdbf17031f54acb885af",
+    "target_digest": "4ecda03a1ca04866b527674c1994b4d273f297d293a8a849af445b3445852df5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. J. Mathar"
+    ],
+    "locator": "OEIS A119967, revision 16, FORMULA (%F), item 4, “Conjecture: (n+2)*(n-3)*a(n)”, dated November 14, 2011. Item 2 gives the defining sum and OFFSET (%O) gives the initial index.",
+    "path": "README.md",
+    "prior_credit": "R. J. Mathar posed the recurrence for the OEIS sequence entered by Paul Barry. The fixed TrureTuring declaration MatharA119967Refutation.result refutes both onset readings for the exact finite sum and signed coefficients in the entry.\n\nR. J. Mathar 对 Paul Barry 登记的 OEIS 数列提出了该递推猜想。固定版本中的 TrureTuring 声明 MatharA119967Refutation.result 采用原条目的有限和式与带符号系数，否证了两种起始下标读法。",
+    "revision": "32448b20155051f27d936349938820a261ee55f5",
+    "sha256": "951db112d8a157b5e8f55dca25334f7e2068c5b560a7cdbf17031f54acb885af"
+  },
+  "source_digest": "951db112d8a157b5e8f55dca25334f7e2068c5b560a7cdbf17031f54acb885af",
+  "sources": {
+    "README.md": {
+      "sha256": "951db112d8a157b5e8f55dca25334f7e2068c5b560a7cdbf17031f54acb885af"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef matharA119967Sequence (n : ℕ) : ℕ :=\n  ∑ k ∈ Finset.range (n / 2 + 1), n.choose (2 * k) * k.choose (k / 2)\n\ndef matharA119967Residual (n : ℕ) : ℤ :=\n  ((n : ℤ) + 2) * ((n : ℤ) - 3) * matharA119967Sequence n +\n    (2 + 2 * (n : ℤ) - (n : ℤ) ^ 2) * matharA119967Sequence (n - 1) +\n    (3 * (n : ℤ) - 5) * ((n : ℤ) - 2) * matharA119967Sequence (n - 2) -\n    ((n : ℤ) - 2) * ((n : ℤ) - 3) * matharA119967Sequence (n - 3) -\n    ((n : ℤ) - 2) * ((n : ℤ) - 3) * matharA119967Sequence (n - 4)\n\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, 4 ≤ n → matharA119967Residual n = 0) ∨\n    (∃ N : ℕ, 4 ≤ N ∧ ∀ n : ℕ, N ≤ n → matharA119967Residual n = 0)\n",
+    "state": "preparing",
+    "target_digest": "4ecda03a1ca04866b527674c1994b4d273f297d293a8a849af445b3445852df5"
+  },
+  "target_id": "proposition"
+}

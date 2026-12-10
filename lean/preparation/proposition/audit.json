@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Finset.range includes zero and stops before n/2+1, so the displayed inclusive upper endpoint is retained.",
+      "clause": "binomial-sum",
+      "conclusion": "The natural value matharA119967Sequence n is the entire finite product sum printed in FORMULA item 2.",
+      "definitions": "Natural division by two computes the two floor expressions. The factors are choose(n,2k) and choose(k,floor(k/2)).",
+      "dependencies": "This definition uses Mathlib natural binomial coefficients and the standard finite range and sum operations.",
+      "hypotheses": "OFFSET starts the sequence at zero. Natural indices include zero and the sum uses no extra premise.",
+      "nonvacuity": "At n=0 the range has exactly k=0 and both binomial factors are choose(0,0), giving the first entry.",
+      "quantifiers": "The sequence is defined at each natural index n, and the finite sum ranges over natural k from zero through floor(n/2).",
+      "scope_and_credit": "FORMULA item 2 and OFFSET give the definition and initial index in the OEIS sequence entered by Paul Barry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n=4 the last lag is a(0), and when n is larger the natural subtractions likewise preserve every lag index.",
+      "clause": "signed-residual",
+      "conclusion": "The residual is the printed left side with lags zero through four in order. Both target branches compare it with zero.",
+      "definitions": "The leading factor is (n+2)(n−3), the next coefficient is 2+2n−n², and the third is (3n−5)(n−2). Both last terms subtract (n−2)(n−3) times their respective lag.",
+      "dependencies": "The residual uses the same fixed sequence for every lag. The natural sequence values coerce to integers in the products.",
+      "hypotheses": "A sequence starting at zero admits all four lags when n is at least four. The coefficient arithmetic is in the integers.",
+      "nonvacuity": "The index four satisfies both the valid-lag guard and the lower bound on any candidate starting index.",
+      "quantifiers": "The residual is an integer-valued function of a natural index. The two claim branches use it only at n at least four.",
+      "scope_and_credit": "The five signed terms occur in R. J. Mathar’s 2011 FORMULA item 4. This clause preserves the printed coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The implication includes n=4 and hence includes the initial admissible lag n−4=0.",
+      "clause": "all-valid-indices",
+      "conclusion": "For every natural n at least four the first branch asks for the full signed residual to equal zero.",
+      "definitions": "R(n) is the integer-valued five-term residual for the finite-sum sequence with offset zero.",
+      "dependencies": "The branch applies the exact signed residual from the preceding definition, with no supplementary initial conditions.",
+      "hypotheses": "The source states no onset. Four is the least index where the four printed predecessors are all present.",
+      "nonvacuity": "The first branch has an admissible index n=4, and its equality makes a substantive demand there.",
+      "quantifiers": "The first branch universally quantifies n over the naturals and imposes the guard 4 ≤ n before the equality.",
+      "scope_and_credit": "This is the first-valid-index reading of the same 2011 OEIS conjecture. Taking N=4 implies the full-tail branch.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound of four allows N=4, and the weak inequality N ≤ n includes n=N for every proposed onset.",
+      "clause": "eventual-onset",
+      "conclusion": "The second branch asks for equality to zero on the entire tail beginning at N, including its first term.",
+      "definitions": "The equation in the tail uses the same integer residual and finite-sum sequence as the first branch.",
+      "dependencies": "The tail equality depends only on the fixed sequence and signed residual. The onset can vary independently of the definition.",
+      "hypotheses": "The conjunction requires 4 ≤ N. For every n with N ≤ n, all four original lag indices therefore remain defined.",
+      "nonvacuity": "Each candidate tail contains its starting index, so its universal equality has at least that test case.",
+      "quantifiers": "The second branch existentially quantifies a natural N. Its inner universal quantifier ranges over every natural n at least N.",
+      "scope_and_credit": "This is an onset interpretation of Mathar’s unqualified equation. The fixed Trureturing result disposes of this branch together with the first.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d0e10f14a0cd7e9f779c5dd83519740a22e0a659dc44f85619f2456928819a65",
+  "repository": "lean4human/L4H-20261210-151024-8CE5-mathar-2011-a119967-recurrence",
+  "reviewer_operation": "site-review-ZwdGIC5y50eeIw37SgEpj_laj5bntGSy5BPMbAwyw04",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The saved internal entry of OEIS A119967, revision 16, has one explicitly labeled conjecture, FORMULA item 4. FORMULA item 2 and OFFSET supply exactly the finite sum and initial index used in the target. All five signed terms and the integer equation to zero are represented. The printed line leaves its onset implicit. The registered claim keeps both the first-valid-index reading and the full-tail reading from that same line. The first reading supplies the particular onset N=4 for the second. The remaining formulas and comments are assertions or computations in the entry. The archive names no concrete corrected-sign conjecture. The source credits the sequence entry to Paul Barry and the conjecture to R. J. Mathar. The fixed later declaration addresses the two readings in their entirety.",
+  "source_digest": "951db112d8a157b5e8f55dca25334f7e2068c5b560a7cdbf17031f54acb885af",
+  "target_id": "proposition"
+}
